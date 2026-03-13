@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Naviearth - 100% natural, toxin-free skincare and haircare products. Goodness of nature for your skin. Shop certified organic beauty products.">
+  <title>Naviearth - Natural Skincare & Wellness</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Homepage-specific hero layout */
+    .hero { background: transparent; }
+    .hero-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 85vh;
+      align-items: center;
+      gap: 0;
+    }
+    .hero-left {
+      padding: clamp(48px, 8vw, 96px) clamp(16px, 4vw, 64px);
+      background: linear-gradient(135deg, #eef4ee 0%, #f7f3ec 100%);
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+    .hero-right-panel {
+      height: 85vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-right-panel .floating-card {
+      position: absolute;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(16px);
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    }
+    .hero-right-panel .card-1 {
+      bottom: 140px;
+      left: -40px;
+    }
+    .hero-right-panel .card-2 {
+      top: 80px;
+      right: 20px;
+    }
+    .floating-card .fc-label { font-size: 0.7rem; color: #888; margin-bottom: 4px; }
+    .floating-card .fc-value { font-size: 1.1rem; font-weight: 700; color: #2c2c2c; }
+    .floating-card .fc-sub { font-size: 0.72rem; color: #6b8f71; font-weight: 500; }
+    .floating-card .fc-icon { font-size: 1.6rem; margin-bottom: 6px; }
+    
+    /* Bestsellers slider */
+    .slider-section { padding: clamp(48px, 6vw, 80px) 0; background: var(--cream); }
+    .slider-row {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding-bottom: 8px;
+    }
+    .slider-row::-webkit-scrollbar { display: none; }
+    .slider-row .product-card {
+      min-width: calc(25% - 18px);
+      flex-shrink: 0;
+      scroll-snap-align: start;
+    }
+    .slider-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    .slider-nav {
+      display: flex;
+      gap: 10px;
+    }
+    .slider-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--light-gray);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: var(--dark);
+    }
+    .slider-btn:hover { background: var(--sage); border-color: var(--sage); color: #fff; }
+    .slider-gap { display: flex; gap: 24px; }
+    
+    /* Ingredient banner */
+    .ingredient-banner {
+      background: var(--cream-dark);
+      padding: 48px 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .ingredient-scroll {
+      display: flex;
+      gap: 24px;
+      animation: scrollX 25s linear infinite;
+      width: max-content;
+    }
+    .ingredient-scroll:hover { animation-play-state: paused; }
+    @keyframes scrollX {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .ing-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border-radius: 40px;
+      padding: 12px 20px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--dark);
+      border: 1px solid var(--light-gray);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .ing-pill:hover { border-color: var(--sage); background: var(--green-bg); }
+    .ing-pill span { font-size: 1.3rem; }
+
+    /* Trust badges */
+    .trust-section {
+      background: #fff;
+      padding: 40px 0;
+      border-bottom: 1px solid var(--light-gray);
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+    .trust-item {
+      text-align: center;
+    }
+    .trust-icon {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .trust-item h4 { font-size: 0.9rem; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+    .trust-item p { font-size: 0.75rem; color: var(--mid); }
+
+    /* Category sections */
+    .cat-banner {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      min-height: 360px;
+      cursor: pointer;
+    }
+    .cat-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+    .cat-banner:hover img { transform: scale(1.04); }
+    .cat-banner .cat-content {
+      position: relative;
+      z-index: 2;
+      padding: 36px;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 70%);
+      width: 100%;
+      color: #fff;
+    }
+    .cat-banner .cat-content .label-tag { color: var(--sage-light); margin-bottom: 8px; display: block; }
+    .cat-banner .cat-content h2 { font-size: 2rem; margin-bottom: 4px; }
+    .cat-banner .cat-content p { opacity: 0.8; font-size: 0.9rem; margin-bottom: 16px; }
+    
+    .promo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 20px;
+    }
+    .promo-grid .cat-banner:first-child {
+      grid-row: 1 / -1;
+    }
+
+    @media (max-width: 768px) {
+      .hero-container { grid-template-columns: 1fr; }
+      .hero-right-panel { display: none; }
+      .hero-left { min-height: 80vh; }
+      .slider-row .product-card { min-width: calc(50% - 12px); }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .promo-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .promo-grid .cat-banner:first-child { grid-row: auto; }
+    }
+    @media (max-width: 480px) {
+      .slider-row .product-card { min-width: calc(80% - 12px); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Announcement Bar -->
+<div class="announcement-bar">
+  <div class="container">
+    <div class="marquee">
+      <span>🌿 Free Delivery on orders above ₹499 &nbsp;|&nbsp;</span>
+      <span>🌱 1 Tree Planted with every order &nbsp;|&nbsp;</span>
+      <span>✨ New: Vitamin C Radiance Serum — Shop Now &nbsp;|&nbsp;</span>
+      <span>🎁 Use code NAVI15 for 15% off your first order &nbsp;|&nbsp;</span>
+      <span>🌿 Free Delivery on orders above ₹499 &nbsp;|&nbsp;</span>
+      <span>🌱 1 Tree Planted with every order &nbsp;|&nbsp;</span>
+      <span>✨ New: Vitamin C Radiance Serum — Shop Now &nbsp;|&nbsp;</span>
+      <span>🎁 Use code NAVI15 for 15% off your first order &nbsp;|&nbsp;</span>
+    </div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">
+      <img src="images/logo.svg" alt="Naviearth Logo">
+      <div>
+        <div class="brand-name">Naviearth</div>
+        <div class="brand-sub">Natural Skincare</div>
+      </div>
+    </a>
+
+    <nav class="navbar-nav">
+      <div class="nav-item">
+        <a href="index.html" class="nav-link active">Home</a>
+      </div>
+      <div class="nav-item">
+        <a href="shop.html" class="nav-link">Skincare <i class="fa fa-chevron-down" style="font-size:0.65rem"></i></a>
+        <div class="dropdown">
+          <a href="shop.html?cat=face-wash">Face Wash</a>
+          <a href="shop.html?cat=serum">Serums & Ampoules</a>
+          <a href="shop.html?cat=moisturizer">Moisturizers</a>
+          <a href="shop.html?cat=sunscreen">Sunscreen & SPF</a>
+          <a href="shop.html?cat=toner">Toners & Mists</a>
+          <a href="shop.html?cat=eye-cream">Eye Cream</a>
+          <a href="shop.html?cat=masks">Face Masks</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="shop.html" class="nav-link">Haircare <i class="fa fa-chevron-down" style="font-size:0.65rem"></i></a>
+        <div class="dropdown">
+          <a href="shop.html?cat=shampoo">Shampoo</a>
+          <a href="shop.html?cat=conditioner">Conditioner</a>
+          <a href="shop.html?cat=hair-oil">Hair Oils</a>
+          <a href="shop.html?cat=hair-mask">Hair Masks</a>
+          <a href="shop.html?cat=scalp">Scalp Treatments</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="shop.html" class="nav-link">Body Care</a>
+      </div>
+      <div class="nav-item">
+        <a href="shop.html" class="nav-link">Baby Care</a>
+      </div>
+      <div class="nav-item">
+        <a href="about.html" class="nav-link">Our Story</a>
+      </div>
+    </nav>
+
+    <div class="navbar-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search">
+        <i class="fa fa-search"></i>
+      </button>
+      <button class="icon-btn" aria-label="Wishlist">
+        <i class="fa fa-heart"></i>
+      </button>
+      <button class="icon-btn" aria-label="Account">
+        <i class="fa fa-user"></i>
+      </button>
+      <button class="icon-btn" id="cartBtn" aria-label="Cart">
+        <i class="fa fa-shopping-bag"></i>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- =========== HERO =========== -->
+<section class="hero">
+  <div class="hero-container">
+    <div class="hero-left">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fa fa-leaf"></i>
+          100% Natural — MadeSafe Certified
+        </div>
+        <h1>
+          Your Skin Deserves<br>
+          <em>Nature's Best</em>
+        </h1>
+        <p>
+          Discover our toxin-free, plant-powered skincare formulated with the purest ingredients from nature. Gentle on skin, tough on concerns.
+        </p>
+        <div class="hero-actions">
+          <a href="shop.html" class="btn btn-primary btn-lg">
+            <i class="fa fa-leaf"></i> Shop Now
+          </a>
+          <a href="about.html" class="btn btn-outline btn-lg">Our Story</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <h3>2M+</h3>
+            <p>Happy Customers</p>
+          </div>
+          <div class="hero-stat">
+            <h3>500+</h3>
+            <p>Natural Products</p>
+          </div>
+          <div class="hero-stat">
+            <h3>50K+</h3>
+            <p>Trees Planted</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right-panel">
+      <img src="images/hero_banner.svg" alt="Natural skincare ingredients - Naviearth">
+      <div class="floating-card card-1">
+        <div class="fc-icon">🌿</div>
+        <div class="fc-label">Today's Pick</div>
+        <div class="fc-value">Vitamin C Serum</div>
+        <div class="fc-sub">⭐ 4.8 · 12,400 reviews</div>
+      </div>
+      <div class="floating-card card-2">
+        <div class="fc-label">Ingredient Certified</div>
+        <div class="fc-value">100% Natural</div>
+        <div class="fc-sub">✓ Toxin Free · 0 Harmful Chemicals</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits Strip -->
+<div class="benefits-strip">
+  <div class="container">
+    <div class="benefit-item">
+      <div class="icon"><i class="fa fa-truck"></i></div>
+      <div>
+        <h4>Free Delivery</h4>
+        <p>On orders over ₹499</p>
+      </div>
+    </div>
+    <div class="benefit-item">
+      <div class="icon"><i class="fa fa-leaf"></i></div>
+      <div>
+        <h4>100% Natural</h4>
+        <p>No harmful toxins</p>
+      </div>
+    </div>
+    <div class="benefit-item">
+      <div class="icon"><i class="fa fa-undo"></i></div>
+      <div>
+        <h4>Easy Returns</h4>
+        <p>30-day hassle-free</p>
+      </div>
+    </div>
+    <div class="benefit-item">
+      <div class="icon"><i class="fa fa-shield-alt"></i></div>
+      <div>
+        <h4>Safe & Certified</h4>
+        <p>MadeSafe & dermatologist tested</p>
+      </div>
+    </div>
+    <div class="benefit-item">
+      <div class="icon"><i class="fa fa-tree"></i></div>
+      <div>
+        <h4>Plant a Tree</h4>
+        <p>With every purchase</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Trust Badges -->
+<div class="trust-section">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-item" data-animate>
+        <span class="trust-icon">🏆</span>
+        <h4>MadeSafe Certified</h4>
+        <p>All ingredients rigorously tested for safety</p>
+      </div>
+      <div class="trust-item" data-animate>
+        <span class="trust-icon">🐰</span>
+        <h4>Cruelty Free</h4>
+        <p>Never tested on animals, ever</p>
+      </div>
+      <div class="trust-item" data-animate>
+        <span class="trust-icon">🌱</span>
+        <h4>Vegan Formulas</h4>
+        <p>Plant-based, earth-friendly ingredients</p>
+      </div>
+      <div class="trust-item" data-animate>
+        <span class="trust-icon">♻️</span>
+        <h4>Eco Packaging</h4>
+        <p>Recyclable & sustainably sourced</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Ingredient Scroll Banner -->
+<div class="ingredient-banner">
+  <div class="ingredient-scroll" id="ingScroll">
+    <div class="ing-pill"><span>🌿</span> Aloe Vera</div>
+    <div class="ing-pill"><span>🟡</span> Turmeric</div>
+    <div class="ing-pill"><span>🍃</span> Neem</div>
+    <div class="ing-pill"><span>☀️</span> Vitamin C</div>
+    <div class="ing-pill"><span>🌸</span> Rose Hip</div>
+    <div class="ing-pill"><span>🥥</span> Coconut</div>
+    <div class="ing-pill"><span>🍵</span> Green Tea</div>
+    <div class="ing-pill"><span>🌻</span> Sunflower</div>
+    <div class="ing-pill"><span>🫚</span> Jojoba Oil</div>
+    <div class="ing-pill"><span>🍯</span> Honey</div>
+    <div class="ing-pill"><span>🧴</span> Retinol</div>
+    <div class="ing-pill"><span>💜</span> Lavender</div>
+    <div class="ing-pill"><span>🫐</span> Blueberry</div>
+    <div class="ing-pill"><span>🌿</span> Aloe Vera</div>
+    <div class="ing-pill"><span>🟡</span> Turmeric</div>
+    <div class="ing-pill"><span>🍃</span> Neem</div>
+    <div class="ing-pill"><span>☀️</span> Vitamin C</div>
+    <div class="ing-pill"><span>🌸</span> Rose Hip</div>
+    <div class="ing-pill"><span>🥥</span> Coconut</div>
+    <div class="ing-pill"><span>🍵</span> Green Tea</div>
+    <div class="ing-pill"><span>🌻</span> Sunflower</div>
+    <div class="ing-pill"><span>🫚</span> Jojoba Oil</div>
+    <div class="ing-pill"><span>🍯</span> Honey</div>
+    <div class="ing-pill"><span>🧴</span> Retinol</div>
+    <div class="ing-pill"><span>💜</span> Lavender</div>
+    <div class="ing-pill"><span>🫐</span> Blueberry</div>
+  </div>
+</div>
+
+<!-- Shop by Category -->
+<section class="section">
+  <div class="container">
+    <div class="section-header" data-animate>
+      <span class="label-tag">Collections</span>
+      <h2>Shop By Category</h2>
+      <p>Explore our full range of natural products crafted for every step of your routine</p>
+    </div>
+    <div class="categories-grid">
+      <div class="category-card" data-animate onclick="window.location='shop.html?cat=skincare'">
+        <img src="images/skincare.svg" alt="Skincare products">
+        <div class="category-overlay">
+          <h3>Skincare</h3>
+          <span>48 products →</span>
+        </div>
+        <div class="category-badge">POPULAR</div>
+      </div>
+      <div class="category-card" data-animate onclick="window.location='shop.html?cat=haircare'">
+        <img src="images/haircare.svg" alt="Haircare products">
+        <div class="category-overlay">
+          <h3>Haircare</h3>
+          <span>36 products →</span>
+        </div>
+      </div>
+      <div class="category-card" data-animate onclick="window.location='shop.html?cat=bodycare'">
+        <img src="images/bodycare.svg" alt="Body care products">
+        <div class="category-overlay">
+          <h3>Body Care</h3>
+          <span>24 products →</span>
+        </div>
+        <div class="category-badge">NEW</div>
+      </div>
+      <div class="category-card" data-animate onclick="window.location='shop.html'">
+        <img src="images/hero_banner.svg" alt="Baby care products">
+        <div class="category-overlay">
+          <h3>Baby Care</h3>
+          <span>18 products →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bestsellers Slider -->
+<section class="slider-section">
+  <div class="container">
+    <div class="slider-controls">
+      <div data-animate>
+        <span class="label-tag">Customer Favorites</span>
+        <h2>Bestsellers</h2>
+      </div>
+      <div class="slider-nav">
+        <button class="slider-btn" id="prevBtn"><i class="fa fa-chevron-left"></i></button>
+        <button class="slider-btn" id="nextBtn"><i class="fa fa-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="slider-gap">
+      <div class="slider-row" id="productSlider">
+        <!-- Products injected by JS -->
+      </div>
+    </div>
+    <div style="text-align:center; margin-top: 36px;">
+      <a href="shop.html" class="btn btn-outline">View All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- Promotional Category Banners -->
+<section class="section">
+  <div class="container">
+    <div class="promo-grid">
+      <div class="cat-banner" onclick="window.location='shop.html?cat=skincare'">
+        <img src="images/skincare.svg" alt="Skincare Collection">
+        <div class="cat-content">
+          <span class="label-tag">Bestseller</span>
+          <h2>Skincare Collection</h2>
+          <p>Glow with nature's finest botanicals</p>
+          <a href="shop.html?cat=skincare" class="btn btn-primary btn-sm">Shop Skincare</a>
+        </div>
+      </div>
+      <div class="cat-banner" onclick="window.location='shop.html?cat=haircare'">
+        <img src="images/haircare.svg" alt="Haircare Collection">
+        <div class="cat-content">
+          <span class="label-tag">New Arrivals</span>
+          <h2>Haircare</h2>
+          <p>Feed your hair with herbal goodness</p>
+          <a href="shop.html?cat=haircare" class="btn btn-primary btn-sm">Shop Haircare</a>
+        </div>
+      </div>
+      <div class="cat-banner" onclick="window.location='shop.html?cat=bodycare'">
+        <img src="images/bodycare.svg" alt="Body Care Collection">
+        <div class="cat-content">
+          <span class="label-tag">Fan Favorite</span>
+          <h2>Body Care</h2>
+          <p>Nourish every inch naturally</p>
+          <a href="shop.html?cat=bodycare" class="btn btn-primary btn-sm">Shop Body Care</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sustainability Section -->
+<section class="sustainability-section section">
+  <div class="container">
+    <div class="sustainability-inner">
+      <div class="sustainability-content" data-animate>
+        <span class="label-tag">Our Promise</span>
+        <h2>Good for You.<br>Good for the Planet.</h2>
+        <p>
+          Every Naviearth product is a step toward a greener tomorrow. We plant a tree with every order, use 100% recyclable packaging, and source ingredients sustainably — because nature gives us so much, it's time to give back.
+        </p>
+        <div class="sustainability-stats">
+          <div class="sus-stat">
+            <h3>50K+</h3>
+            <p>Trees Planted</p>
+          </div>
+          <div class="sus-stat">
+            <h3>0</h3>
+            <p>Harmful Chemicals</p>
+          </div>
+          <div class="sus-stat">
+            <h3>100%</h3>
+            <p>Recyclable Packaging</p>
+          </div>
+          <div class="sus-stat">
+            <h3>2M+</h3>
+            <p>Lives Impacted</p>
+          </div>
+        </div>
+        <a href="about.html" class="btn btn-outline" style="border-color: var(--sage-light); color: var(--sage-light);">
+          <i class="fa fa-leaf"></i> Learn Our Story
+        </a>
+      </div>
+      <div class="sustainability-image" data-animate>
+        <img src="images/sustainability.svg" alt="Naviearth sustainability - planting trees">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews Section -->
+<section class="section reviews-section">
+  <div class="container">
+    <div class="section-header" data-animate>
+      <span class="label-tag">Testimonials</span>
+      <h2>What Our Community Says</h2>
+      <p>Real reviews from real people who've made the switch to natural</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card" data-animate>
+        <div class="review-stars stars">★★★★★</div>
+        <p class="review-text">"The Vitamin C serum from Naviearth completely transformed my skin in just 3 weeks! My dark spots have faded and my skin glows like never before. Totally worth every rupee!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">P</div>
+          <div class="reviewer-info">
+            <h4>Priya Sharma</h4>
+            <p>Mumbai, Maharashtra</p>
+          </div>
+          <span class="verified-badge"><i class="fa fa-check-circle"></i> Verified</span>
+        </div>
+      </div>
+      <div class="review-card" data-animate>
+        <div class="review-stars stars">★★★★★</div>
+        <p class="review-text">"Been using the neem face wash for 2 months and my acne-prone skin has never been clearer. It's gentle, smells amazing, and I love that it's 100% natural. Highly recommend!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">A</div>
+          <div class="reviewer-info">
+            <h4>Anjali Verma</h4>
+            <p>Bengaluru, Karnataka</p>
+          </div>
+          <span class="verified-badge"><i class="fa fa-check-circle"></i> Verified</span>
+        </div>
+      </div>
+      <div class="review-card" data-animate>
+        <div class="review-stars stars">★★★★☆</div>
+        <p class="review-text">"The onion hair oil stopped my hair fall within weeks! I was skeptical at first but the results are undeniable. Packaging is beautiful and eco-friendly too."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">R</div>
+          <div class="reviewer-info">
+            <h4>Rahul Mehta</h4>
+            <p>Delhi, NCR</p>
+          </div>
+          <span class="verified-badge"><i class="fa fa-check-circle"></i> Verified</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="section newsletter-section">
+  <div class="container">
+    <div class="newsletter-inner" data-animate>
+      <span class="label-tag">Stay in the Loop</span>
+      <h2>Join the Navi Family</h2>
+      <p>Get exclusive deals, skincare tips, and early access to new launches delivered to your inbox.</p>
+      <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+        <input type="email" id="newsletterEmail" placeholder="Your email address" required>
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+      <p style="margin-top: 16px; font-size: 0.78rem; color: var(--mid);">
+        🔒 No spam, ever. Unsubscribe anytime.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="navbar-logo" style="margin-bottom:20px">
+          <img src="images/logo.svg" alt="Naviearth Logo" style="width:40px;height:40px;object-fit:contain;">
+          <div>
+            <div class="brand-name">Naviearth</div>
+            <div class="brand-sub">Natural Skincare</div>
+          </div>
+        </div>
+        <p>Crafting toxin-free, natural skincare and wellness products rooted in the goodness of nature. Good for you, good for the earth.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-pinterest-p"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="shop.html?cat=skincare">Skincare</a></li>
+          <li><a href="shop.html?cat=haircare">Haircare</a></li>
+          <li><a href="shop.html?cat=bodycare">Body Care</a></li>
+          <li><a href="shop.html?cat=baby">Baby Care</a></li>
+          <li><a href="shop.html">New Arrivals</a></li>
+          <li><a href="shop.html">Bestsellers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Track Your Order</a></li>
+          <li><a href="#">Returns & Refunds</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Become a Partner</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="about.html">Sustainability</a></li>
+          <li><a href="#">Ingredients</a></li>
+          <li><a href="#">Certifications</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Naviearth. All rights reserved. | Privacy Policy | Terms of Service</p>
+      <div class="payment-icons">
+        <div class="payment-icon">VISA</div>
+        <div class="payment-icon">MASTER</div>
+        <div class="payment-icon">UPI</div>
+        <div class="payment-icon">PAYTM</div>
+        <div class="payment-icon">COD</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3><i class="fa fa-shopping-bag"></i> Your Cart</h3>
+    <button class="cart-close" onclick="closeCart()"><i class="fa fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="empty-icon">🛍️</div>
+      <h4>Your cart is empty</h4>
+      <p>Add some natural goodness to your cart!</p>
+      <a href="shop.html" class="btn btn-primary btn-sm" onclick="closeCart()">Shop Now</a>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <span id="cartSubtotal">₹0</span>
+    </div>
+    <div class="cart-subtotal">
+      <span>Delivery</span>
+      <span id="deliveryFee">₹49</span>
+    </div>
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">₹49</span>
+    </div>
+    <button class="cart-checkout-btn" onclick="checkout()">
+      Proceed to Checkout →
+    </button>
+    <p class="free-ship-notice">🎉 Add ₹<span id="freeShipLeft">499</span> more for free delivery!</p>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

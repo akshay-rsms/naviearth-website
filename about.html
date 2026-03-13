@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Naviearth's story - learn about our mission to create 100% natural, toxin-free skincare products while taking care of the planet.">
+  <title>Our Story - Naviearth Natural Skincare</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .about-hero {
+      position: relative;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #1a2e1c 0%, #2c4a30 100%);
+      overflow: hidden;
+    }
+    .about-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+    }
+    .about-hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.25;
+    }
+    .about-hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: #fff;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .about-hero-content .label-tag { color: var(--sage-light); margin-bottom: 16px; display: block; }
+    .about-hero-content h1 { color: #fff; margin-bottom: 20px; }
+    .about-hero-content p { font-size: 1.1rem; opacity: 0.85; line-height: 1.7; max-width: 540px; margin: 0 auto 32px; }
+    
+    .story-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    
+    .story-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-xl);
+    }
+    .story-image img { width: 100%; height: 460px; object-fit: cover; }
+    
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .value-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      text-align: center;
+      border: 1px solid var(--light-gray);
+      transition: var(--transition);
+    }
+    .value-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); border-color: var(--sage-light); }
+    .value-icon { font-size: 2.8rem; margin-bottom: 16px; }
+    .value-card h3 { font-family: var(--font-sans); font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+    .value-card p { font-size: 0.88rem; color: var(--mid); line-height: 1.6; }
+    
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 28px;
+    }
+    .team-card {
+      text-align: center;
+      transition: var(--transition);
+    }
+    .team-card:hover { transform: translateY(-4px); }
+    .team-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--green-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      margin: 0 auto 16px;
+      border: 4px solid var(--sage-light);
+    }
+    .team-card h4 { font-weight: 700; margin-bottom: 4px; }
+    .team-card p { font-size: 0.82rem; color: var(--sage); font-weight: 600; }
+    .team-card .bio { font-size: 0.8rem; color: var(--mid); margin-top: 8px; }
+    
+    .milestone-timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+    .milestone-timeline::before {
+      content: '';
+      position: absolute;
+      left: 16px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--sage-light);
+    }
+    .milestone {
+      position: relative;
+      margin-bottom: 40px;
+    }
+    .milestone::before {
+      content: '';
+      position: absolute;
+      left: -32px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--sage);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 3px var(--sage-light);
+    }
+    .milestone-year { font-size: 0.78rem; font-weight: 700; color: var(--sage); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .milestone h4 { font-weight: 700; margin-bottom: 6px; }
+    .milestone p { font-size: 0.88rem; color: var(--mid); }
+    
+    @media (max-width: 768px) {
+      .story-section { grid-template-columns: 1fr; gap: 32px; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Announcement Bar -->
+<div class="announcement-bar">
+  <div class="container">
+    <div class="marquee">
+      <span>🌿 Free Delivery on orders above ₹499 &nbsp;|&nbsp;</span>
+      <span>🌱 1 Tree Planted with every order &nbsp;|&nbsp;</span>
+      <span>🎁 Use code NAVI15 for 15% off &nbsp;|&nbsp;</span>
+      <span>🌿 Free Delivery on orders above ₹499 &nbsp;|&nbsp;</span>
+      <span>🌱 1 Tree Planted with every order &nbsp;|&nbsp;</span>
+    </div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">
+      <img src="images/logo.svg" alt="Naviearth Logo">
+      <div>
+        <div class="brand-name">Naviearth</div>
+        <div class="brand-sub">Natural Skincare</div>
+      </div>
+    </a>
+    <nav class="navbar-nav">
+      <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
+      <div class="nav-item"><a href="shop.html" class="nav-link">Shop</a></div>
+      <div class="nav-item"><a href="about.html" class="nav-link active">Our Story</a></div>
+    </nav>
+    <div class="navbar-actions">
+      <button class="icon-btn" id="searchBtn"><i class="fa fa-search"></i></button>
+      <button class="icon-btn"><i class="fa fa-heart"></i></button>
+      <button class="icon-btn" id="cartBtn">
+        <i class="fa fa-shopping-bag"></i>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- About Hero -->
+<section class="about-hero">
+  <img src="images/sustainability.svg" alt="Naviearth forest">
+  <div class="container" style="position:relative; z-index:2;">
+    <div class="about-hero-content">
+      <span class="label-tag">Our Story</span>
+      <h1>Born from a Love<br>for Nature</h1>
+      <p>Naviearth was founded with a single belief — that nature holds the answer to healthier, more beautiful skin. No harmful chemicals. No compromises. Just the pure power of plants.</p>
+      <a href="shop.html" class="btn btn-primary btn-lg"><i class="fa fa-leaf"></i> Shop Natural</a>
+    </div>
+  </div>
+</section>
+
+<!-- Mission Section -->
+<section class="section">
+  <div class="container">
+    <div class="story-section">
+      <div class="story-image" data-animate>
+        <img src="images/hero_banner.svg" alt="Natural ingredients at Naviearth">
+      </div>
+      <div data-animate>
+        <span class="label-tag">Our Mission</span>
+        <h2 style="margin-bottom: 20px;">Making Natural Beauty<br>Accessible to All</h2>
+        <p style="color: var(--mid); line-height: 1.8; margin-bottom: 20px;">
+          In 2020, we started Naviearth because we were frustrated. Frustrated with confusing ingredient labels, toxin-filled products masquerading as "natural," and an industry that prioritized profits over people.
+        </p>
+        <p style="color: var(--mid); line-height: 1.8; margin-bottom: 20px;">
+          So we set out to do things differently. We partnered with Ayurvedic experts, botanists, and dermatologists to craft formulations that actually work — using ingredients that have been trusted by generations.
+        </p>
+        <p style="color: var(--mid); line-height: 1.8; margin-bottom: 32px;">
+          Every product we create must meet three criteria: it must be safe (zero harmful toxins), effective (proven results), and sustainable (kind to our planet). No exceptions.
+        </p>
+        <div style="display: flex; gap: 32px;">
+          <div>
+            <h3 style="font-family: var(--font-serif); font-size: 2rem; color: var(--sage-dark);">2M+</h3>
+            <p style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--mid);">Happy Customers</p>
+          </div>
+          <div>
+            <h3 style="font-family: var(--font-serif); font-size: 2rem; color: var(--sage-dark);">500+</h3>
+            <p style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--mid);">Products</p>
+          </div>
+          <div>
+            <h3 style="font-family: var(--font-serif); font-size: 2rem; color: var(--sage-dark);">50K+</h3>
+            <p style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--mid);">Trees Planted</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values Section -->
+<section class="section" style="background: var(--cream);">
+  <div class="container">
+    <div class="section-header" data-animate>
+      <span class="label-tag">Who We Are</span>
+      <h2>The Values We Live By</h2>
+      <p>Everything we do is guided by these core principles</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card" data-animate>
+        <div class="value-icon">🌿</div>
+        <h3>100% Natural</h3>
+        <p>Every ingredient is sourced from nature. We never use parabens, sulfates, mineral oil, silicones, or artificial fragrances.</p>
+      </div>
+      <div class="value-card" data-animate>
+        <div class="value-icon">🏆</div>
+        <h3>MadeSafe Certified</h3>
+        <p>All products are rigorously tested and certified by MadeSafe — the gold standard in toxic-free product certification.</p>
+      </div>
+      <div class="value-card" data-animate>
+        <div class="value-icon">🐰</div>
+        <h3>Cruelty Free</h3>
+        <p>We never test on animals. Our formulations are tested with the help of volunteer skincare experts and dermatologists.</p>
+      </div>
+      <div class="value-card" data-animate>
+        <div class="value-icon">🌱</div>
+        <h3>Plant a Tree Promise</h3>
+        <p>For every product sold, we plant a tree in partnership with reforestation NGOs across India. 50,000+ trees and counting.</p>
+      </div>
+      <div class="value-card" data-animate>
+        <div class="value-icon">♻️</div>
+        <h3>Eco Packaging</h3>
+        <p>Our packaging is 100% recyclable. We use glass, recycled plastics, and FSC-certified paper. Zero virgin plastic by 2026.</p>
+      </div>
+      <div class="value-card" data-animate>
+        <div class="value-icon">🤝</div>
+        <h3>Community First</h3>
+        <p>We source ingredients directly from farming communities across India, ensuring fair wages and sustainable livelihoods.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sustainability Section -->
+<section class="sustainability-section section">
+  <div class="container">
+    <div class="sustainability-inner">
+      <div class="sustainability-content" data-animate>
+        <span class="label-tag">Planet First</span>
+        <h2>Every Purchase Plants a Tree</h2>
+        <p>
+          Our "Goodness of Nature" initiative ensures that for every product you buy, we plant a tree in an area that needs it most. We've partnered with 12 NGOs across 8 Indian states to restore native forests and restore biodiversity.
+        </p>
+        <div class="sustainability-stats">
+          <div class="sus-stat">
+            <h3>50K+</h3>
+            <p>Trees Planted</p>
+          </div>
+          <div class="sus-stat">
+            <h3>12</h3>
+            <p>NGO Partners</p>
+          </div>
+          <div class="sus-stat">
+            <h3>8</h3>
+            <p>Indian States</p>
+          </div>
+          <div class="sus-stat">
+            <h3>2026</h3>
+            <p>Zero-Plastic Goal</p>
+          </div>
+        </div>
+        <a href="shop.html" class="btn btn-outline" style="border-color: var(--sage-light); color: var(--sage-light);">
+          <i class="fa fa-shopping-bag"></i> Shop & Give Back
+        </a>
+      </div>
+      <div class="sustainability-image" data-animate>
+        <img src="images/sustainability.svg" alt="Naviearth planting trees">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our Journey Timeline -->
+<section class="section">
+  <div class="container">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;">
+      <div data-animate>
+        <span class="label-tag">Our Journey</span>
+        <h2 style="margin-bottom: 32px;">Growing with Purpose</h2>
+        <div class="milestone-timeline">
+          <div class="milestone">
+            <div class="milestone-year">2020</div>
+            <h4>Naviearth is Founded</h4>
+            <p>Started with 5 products and a mission to make natural skincare accessible. Launched online with just a website and a dream.</p>
+          </div>
+          <div class="milestone">
+            <div class="milestone-year">2021</div>
+            <h4>First 50,000 Customers</h4>
+            <p>Our Vitamin C Serum went viral on social media. Crossed 50K happy customers and expanded to 25+ products.</p>
+          </div>
+          <div class="milestone">
+            <div class="milestone-year">2022</div>
+            <h4>MadeSafe Certification</h4>
+            <p>Became the first Indian brand in our category to receive MadeSafe certification. Planted our first 5,000 trees.</p>
+          </div>
+          <div class="milestone">
+            <div class="milestone-year">2023</div>
+            <h4>Retail Expansion</h4>
+            <p>Entered 500+ retail stores across India. Launched Haircare and Body Care collections. Trees planted: 25,000+.</p>
+          </div>
+          <div class="milestone">
+            <div class="milestone-year">2024</div>
+            <h4>2 Million Customers Milestone</h4>
+            <p>Reached 2 million happy customers. Expanded internationally. Crossed 50,000 trees planted!</p>
+          </div>
+          <div class="milestone">
+            <div class="milestone-year">2025</div>
+            <h4>Next Chapter</h4>
+            <p>Launching our sustainability report, zero-plastic initiative, and new range of premium botanical formulations.</p>
+          </div>
+        </div>
+      </div>
+      <div data-animate>
+        <div style="border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-xl); margin-bottom: 24px;">
+          <img src="images/skincare.svg" alt="Naviearth product range" style="width:100%; height: 320px; object-fit: cover;">
+        </div>
+        <div style="background: var(--cream); border-radius: var(--radius-lg); padding: 28px;">
+          <h4 style="font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">🌍 Our Impact Report 2024</h4>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+            <div style="background: #fff; padding: 16px; border-radius: var(--radius-md); text-align: center;">
+              <div style="font-size: 1.4rem; font-weight: 700; color: var(--sage-dark);">₹2.4Cr</div>
+              <div style="font-size: 0.72rem; color: var(--mid);">Paid to Farmers</div>
+            </div>
+            <div style="background: #fff; padding: 16px; border-radius: var(--radius-md); text-align: center;">
+              <div style="font-size: 1.4rem; font-weight: 700; color: var(--sage-dark);">85%</div>
+              <div style="font-size: 0.72rem; color: var(--mid);">Recycled Packaging</div>
+            </div>
+            <div style="background: #fff; padding: 16px; border-radius: var(--radius-md); text-align: center;">
+              <div style="font-size: 1.4rem; font-weight: 700; color: var(--sage-dark);">0</div>
+              <div style="font-size: 0.72rem; color: var(--mid);">Harmful Chemicals</div>
+            </div>
+            <div style="background: #fff; padding: 16px; border-radius: var(--radius-md); text-align: center;">
+              <div style="font-size: 1.4rem; font-weight: 700; color: var(--sage-dark);">500+</div>
+              <div style="font-size: 0.72rem; color: var(--mid);">Active Ingredients</div>
+            </div>
+          </div>
+          <a href="shop.html" class="btn btn-primary" style="width:100%; justify-content: center;">Shop & Make a Difference</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team Section -->
+<section class="section" style="background: var(--cream);">
+  <div class="container">
+    <div class="section-header" data-animate>
+      <span class="label-tag">The Team</span>
+      <h2>People Who Care</h2>
+      <p>Meet the passionate team behind Naviearth's mission to redefine natural beauty</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card" data-animate>
+        <div class="team-avatar">👩</div>
+        <h4>Priya Navi</h4>
+        <p>Co-Founder & CEO</p>
+        <p class="bio">Former cosmetic chemist passionate about toxin-free formulation. 12+ years in natural skincare research.</p>
+      </div>
+      <div class="team-card" data-animate>
+        <div class="team-avatar">👨</div>
+        <h4>Arjun Navi</h4>
+        <p>Co-Founder & COO</p>
+        <p class="bio">Supply chain expert who ensures ingredients are ethically sourced directly from farming communities.</p>
+      </div>
+      <div class="team-card" data-animate>
+        <div class="team-avatar">👩‍🔬</div>
+        <h4>Dr. Kavitha Rao</h4>
+        <p>Head of R&D</p>
+        <p class="bio">PhD in Botanical Science. Leads our team of 20 scientists crafting the next generation of natural formulations.</p>
+      </div>
+      <div class="team-card" data-animate>
+        <div class="team-avatar">🌿</div>
+        <h4>Ravi Kumar</h4>
+        <p>Sustainability Officer</p>
+        <p class="bio">Environmental engineer driving our tree-planting initiative and zero-plastic packaging transition.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section newsletter-section">
+  <div class="container">
+    <div class="newsletter-inner" data-animate>
+      <span class="label-tag">Join Us</span>
+      <h2>Be Part of the<br>Naviearth Family</h2>
+      <p>Join 2 million people who've made the switch to natural. Exclusive deals, skin tips, and early access to launches.</p>
+      <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+        <input type="email" id="newsletterEmail" placeholder="Your email address" required>
+        <button type="submit" class="btn btn-primary">Join Now</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="navbar-logo" style="margin-bottom:20px">
+          <img src="images/logo.svg" alt="Naviearth" style="width:40px;height:40px;object-fit:contain;">
+          <div><div class="brand-name">Naviearth</div><div class="brand-sub">Natural Skincare</div></div>
+        </div>
+        <p>Crafting toxin-free, natural skincare and wellness products rooted in the goodness of nature.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Shop</h4><ul><li><a href="shop.html?cat=skincare">Skincare</a></li><li><a href="shop.html?cat=haircare">Haircare</a></li><li><a href="shop.html?cat=bodycare">Body Care</a></li><li><a href="shop.html">New Arrivals</a></li></ul></div>
+      <div class="footer-col"><h4>Help</h4><ul><li><a href="#">Track Order</a></li><li><a href="#">Returns</a></li><li><a href="#">Shipping</a></li><li><a href="#">FAQs</a></li></ul></div>
+      <div class="footer-col"><h4>About</h4><ul><li><a href="about.html">Our Story</a></li><li><a href="about.html">Sustainability</a></li><li><a href="#">Blog</a></li><li><a href="#">Careers</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Naviearth. All rights reserved. | Privacy Policy | Terms of Service</p>
+      <div class="payment-icons"><div class="payment-icon">VISA</div><div class="payment-icon">MASTER</div><div class="payment-icon">UPI</div><div class="payment-icon">COD</div></div>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3><i class="fa fa-shopping-bag"></i> Your Cart</h3>
+    <button class="cart-close" onclick="closeCart()"><i class="fa fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-subtotal"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+    <div class="cart-subtotal"><span>Delivery</span><span id="deliveryFee">₹49</span></div>
+    <div class="cart-total"><span>Total</span><span id="cartTotal">₹49</span></div>
+    <button class="cart-checkout-btn" onclick="checkout()">Proceed to Checkout →</button>
+    <p class="free-ship-notice">🎉 Add ₹<span id="freeShipLeft">499</span> more for free delivery!</p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

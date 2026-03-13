@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop natural, toxin-free skincare, haircare and body care products at Naviearth. Filter by category, price and ingredients.">
+  <title>Shop - Naviearth Natural Skincare</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .shop-filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: var(--cream);
+      border: 1px solid var(--light-gray);
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .shop-filter-chip.active,
+    .shop-filter-chip:hover {
+      background: var(--sage);
+      color: #fff;
+      border-color: var(--sage);
+    }
+    .chips-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .price-range {
+      margin-top: 12px;
+    }
+    .price-range input[type=range] {
+      width: 100%;
+      accent-color: var(--sage);
+    }
+    .price-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--mid);
+      margin-top: 6px;
+    }
+    .mobile-filter-btn {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--sage);
+      color: #fff;
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+    @media (max-width: 1024px) {
+      .mobile-filter-btn { display: flex; }
+      .shop-filters { display: none; }
+      .shop-filters.open { display: block; }
+      .shop-layout { grid-template-columns: 1fr; }
+    }
+    .view-toggle {
+      display: flex;
+      gap: 4px;
+    }
+    .view-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--light-gray);
+      cursor: pointer;
+      transition: var(--transition);
+      background: #fff;
+      font-size: 0.85rem;
+      color: var(--mid);
+    }
+    .view-btn.active { background: var(--sage); color: #fff; border-color: var(--sage); }
+    #shopGrid.list-view {
+      grid-template-columns: 1fr;
+    }
+    #shopGrid.list-view .product-card {
+      display: flex;
+      flex-direction: row;
+    }
+    #shopGrid.list-view .product-img-wrap {
+      width: 180px;
+      flex-shrink: 0;
+      aspect-ratio: auto;
+      height: 180px;
+    }
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 48px;
+    }
+    .page-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--light-gray);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: var(--transition);
+      background: #fff;
+    }
+    .page-btn.active { background: var(--sage); color: #fff; border-color: var(--sage); }
+    .page-btn:hover:not(.active) { background: var(--cream); }
+  </style>
+</head>
+<body>
+
+<!-- Announcement Bar -->
+<div class="announcement-bar">
+  <div class="container">
+    <div class="marquee">
+      <span>🌿 Free Delivery on orders above ₹499 &nbsp;|&nbsp;</span>
+      <span>🌱 1 Tree Planted with every order &nbsp;|&nbsp;</span>
+      <span>🎁 Use code NAVI15 for 15% off your first order &nbsp;|&nbsp;</span>
+      <span>🌿 Free Delivery on orders above ₹499 &nbsp;|&nbsp;</span>
+      <span>🌱 1 Tree Planted with every order &nbsp;|&nbsp;</span>
+      <span>🎁 Use code NAVI15 for 15% off your first order &nbsp;|&nbsp;</span>
+    </div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">
+      <img src="images/logo.svg" alt="Naviearth Logo">
+      <div>
+        <div class="brand-name">Naviearth</div>
+        <div class="brand-sub">Natural Skincare</div>
+      </div>
+    </a>
+    <nav class="navbar-nav">
+      <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
+      <div class="nav-item"><a href="shop.html" class="nav-link active">Skincare</a></div>
+      <div class="nav-item"><a href="shop.html" class="nav-link">Haircare</a></div>
+      <div class="nav-item"><a href="shop.html" class="nav-link">Body Care</a></div>
+      <div class="nav-item"><a href="about.html" class="nav-link">Our Story</a></div>
+    </nav>
+    <div class="navbar-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search"><i class="fa fa-search"></i></button>
+      <button class="icon-btn" aria-label="Wishlist"><i class="fa fa-heart"></i></button>
+      <button class="icon-btn" id="cartBtn" aria-label="Cart">
+        <i class="fa fa-shopping-bag"></i>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Shop Hero -->
+<div class="shop-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span>/</span><span>Shop</span>
+    </div>
+    <h1 id="shopTitle">All Products</h1>
+    <p style="color: var(--mid); margin-top: 12px;">Discover our full range of natural, toxin-free products</p>
+  </div>
+</div>
+
+<!-- Quick Filter Chips -->
+<div style="background: #fff; border-bottom: 1px solid var(--light-gray); padding: 16px 0; position: sticky; top: 72px; z-index: 100;">
+  <div class="container">
+    <div class="chips-row">
+      <button class="mobile-filter-btn" onclick="toggleMobileFilters()"><i class="fa fa-filter"></i> Filters</button>
+      <button class="shop-filter-chip active" onclick="filterByQuick('all', this)">All Products</button>
+      <button class="shop-filter-chip" onclick="filterByQuick('skincare', this)">🌿 Skincare</button>
+      <button class="shop-filter-chip" onclick="filterByQuick('haircare', this)">💆 Haircare</button>
+      <button class="shop-filter-chip" onclick="filterByQuick('bodycare', this)">🛁 Body Care</button>
+      <button class="shop-filter-chip" onclick="filterByQuick('serum', this)">⚗️ Serums</button>
+      <button class="shop-filter-chip" onclick="filterByQuick('sunscreen', this)">☀️ Sunscreen</button>
+      <button class="shop-filter-chip" onclick="filterByQuick('hair-oil', this)">💧 Hair Oil</button>
+    </div>
+  </div>
+</div>
+
+<!-- Shop Layout -->
+<div class="container">
+  <div class="shop-layout">
+    
+    <!-- Sidebar Filters -->
+    <aside class="shop-filters" id="shopFilters">
+      
+      <!-- Category Filter -->
+      <div class="filter-group">
+        <h4>Category <i class="fa fa-chevron-down"></i></h4>
+        <div class="filter-option" data-filter-type="cat" data-filter-cat="skincare" data-filter-value="skincare" id="fcSkincare">
+          <div class="filter-checkbox"></div>
+          <span>Skincare (48)</span>
+        </div>
+        <div class="filter-option" data-filter-type="cat" data-filter-cat="haircare" data-filter-value="haircare">
+          <div class="filter-checkbox"></div>
+          <span>Haircare (36)</span>
+        </div>
+        <div class="filter-option" data-filter-type="cat" data-filter-cat="bodycare" data-filter-value="bodycare">
+          <div class="filter-checkbox"></div>
+          <span>Body Care (24)</span>
+        </div>
+        <div class="filter-option" data-filter-type="cat" data-filter-cat="baby" data-filter-value="baby">
+          <div class="filter-checkbox"></div>
+          <span>Baby Care (18)</span>
+        </div>
+      </div>
+      
+      <!-- Concern Filter -->
+      <div class="filter-group">
+        <h4>Skin Concern <i class="fa fa-chevron-down"></i></h4>
+        <div class="filter-option"><div class="filter-checkbox"></div><span>Acne & Blemishes</span></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><span>Dryness & Hydration</span></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><span>Dark Spots</span></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><span>Anti-Aging</span></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><span>Sensitive Skin</span></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><span>Oily Skin</span></div>
+      </div>
+      
+      <!-- Ingredient Filter -->
+      <div class="filter-group">
+        <h4>Key Ingredient <i class="fa fa-chevron-down"></i></h4>
+        <div class="filter-option"><div class="filter-checkbox"></div><span>Vitamin C</span></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><span>Neem</span></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><span>Turmeric</span></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><span>Aloe Vera</span></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><span>Retinol</span></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><span>Hyaluronic Acid</span></div>
+      </div>
+      
+      <!-- Price Range -->
+      <div class="filter-group">
+        <h4>Price Range</h4>
+        <div class="price-range">
+          <input type="range" min="100" max="1000" value="1000" id="priceRange" oninput="updatePriceLabel(this.value)">
+          <div class="price-labels">
+            <span>₹100</span>
+            <span id="priceMax">₹1000</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Rating Filter -->
+      <div class="filter-group">
+        <h4>Customer Rating</h4>
+        <div class="filter-option"><div class="filter-checkbox"></div><span>⭐⭐⭐⭐⭐ 5 Star</span></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><span>⭐⭐⭐⭐ 4+ Star</span></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><span>⭐⭐⭐ 3+ Star</span></div>
+      </div>
+      
+      <button class="btn btn-outline btn-sm" style="width:100%; justify-content:center;" onclick="clearFilters()">
+        Clear All Filters
+      </button>
+    </aside>
+    
+    <!-- Main Shop Area -->
+    <div>
+      <div class="shop-toolbar">
+        <p id="productCount">12 Products</p>
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="view-toggle">
+            <button class="view-btn active" id="gridViewBtn" onclick="setGridView()" title="Grid View"><i class="fa fa-th"></i></button>
+            <button class="view-btn" id="listViewBtn" onclick="setListView()" title="List View"><i class="fa fa-list"></i></button>
+          </div>
+          <select class="sort-select" id="sortSelect">
+            <option value="popular">Most Popular</option>
+            <option value="newest">Newest First</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="products-grid" id="shopGrid">
+        <!-- Injected by app.js -->
+        <div style="grid-column:1/-1; text-align:center; padding: 48px; color: var(--mid);">
+          <div style="font-size: 2rem; margin-bottom: 12px;">⏳</div>
+          <p>Loading products...</p>
+        </div>
+      </div>
+      
+      <!-- Pagination -->
+      <div class="pagination">
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn"><i class="fa fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer" style="margin-top: 80px;">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="navbar-logo" style="margin-bottom:20px">
+          <img src="images/logo.svg" alt="Naviearth" style="width:40px;height:40px;object-fit:contain;">
+          <div>
+            <div class="brand-name">Naviearth</div>
+            <div class="brand-sub">Natural Skincare</div>
+          </div>
+        </div>
+        <p>Crafting toxin-free, natural skincare rooted in nature's goodness.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="shop.html?cat=skincare">Skincare</a></li>
+          <li><a href="shop.html?cat=haircare">Haircare</a></li>
+          <li><a href="shop.html?cat=bodycare">Body Care</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="about.html">Sustainability</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Naviearth. All rights reserved.</p>
+      <div class="payment-icons">
+        <div class="payment-icon">VISA</div>
+        <div class="payment-icon">MASTER</div>
+        <div class="payment-icon">UPI</div>
+        <div class="payment-icon">COD</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3><i class="fa fa-shopping-bag"></i> Your Cart</h3>
+    <button class="cart-close" onclick="closeCart()"><i class="fa fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-subtotal"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+    <div class="cart-subtotal"><span>Delivery</span><span id="deliveryFee">₹49</span></div>
+    <div class="cart-total"><span>Total</span><span id="cartTotal">₹49</span></div>
+    <button class="cart-checkout-btn" onclick="checkout()">Proceed to Checkout →</button>
+    <p class="free-ship-notice">🎉 Add ₹<span id="freeShipLeft">499</span> more for free delivery!</p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+<script>
+  function toggleMobileFilters() {
+    document.getElementById('shopFilters').classList.toggle('open');
+  }
+  
+  function filterByQuick(cat, el) {
+    document.querySelectorAll('.shop-filter-chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    
+    if (cat === 'all') {
+      activeFilters.categories = [];
+    } else {
+      activeFilters.categories = [cat];
+    }
+    applyFilters();
+  }
+  
+  function updatePriceLabel(val) {
+    document.getElementById('priceMax').textContent = '₹' + val;
+  }
+  
+  function clearFilters() {
+    activeFilters = { categories: [], types: [], priceRange: null, sort: 'popular' };
+    document.querySelectorAll('.filter-option').forEach(o => {
+      o.classList.remove('active');
+      const cb = o.querySelector('.filter-checkbox');
+      if (cb) cb.innerHTML = '';
+    });
+    document.querySelectorAll('.shop-filter-chip').forEach(c => c.classList.remove('active'));
+    document.querySelector('.shop-filter-chip').classList.add('active');
+    applyFilters();
+  }
+  
+  function setGridView() {
+    document.getElementById('shopGrid').classList.remove('list-view');
+    document.getElementById('gridViewBtn').classList.add('active');
+    document.getElementById('listViewBtn').classList.remove('active');
+  }
+  
+  function setListView() {
+    document.getElementById('shopGrid').classList.add('list-view');
+    document.getElementById('listViewBtn').classList.add('active');
+    document.getElementById('gridViewBtn').classList.remove('active');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#eef4ee"/>
+  <circle cx="600" cy="200" r="150" fill="#a8c5a0" opacity="0.3"/>
+  <circle cx="200" cy="400" r="100" fill="#6b8f71" opacity="0.2"/>
+  <ellipse cx="400" cy="500" rx="300" ry="80" fill="#d4e5d4"/>
+  <rect x="350" y="200" width="100" height="200" rx="20" fill="#fff" stroke="#6b8f71" stroke-width="2"/>
+  <rect x="360" y="210" width="80" height="30" rx="5" fill="#6b8f71"/>
+  <text x="400" y="230" font-family="Arial" font-size="12" fill="#fff" text-anchor="middle">SERUM</text>
+  <rect x="450" y="250" width="80" height="150" rx="15" fill="#fff" stroke="#a8c5a0" stroke-width="2"/>
+  <rect x="460" y="260" width="60" height="20" rx="3" fill="#a8c5a0"/>
+  <rect x="270" y="280" width="70" height="120" rx="10" fill="#fff" stroke="#7c5c3e" stroke-width="2"/>
+  <rect x="280" y="290" width="50" height="15" rx="3" fill="#7c5c3e"/>
+  <path d="M100 350 Q200 300, 300 350 T500 350 T700 350" stroke="#6b8f71" stroke-width="3" fill="none" opacity="0.3"/>
+  <circle cx="150" cy="150" r="30" fill="#c9a96e" opacity="0.4"/>
+  <circle cx="650" cy="450" r="40" fill="#6b8f71" opacity="0.3"/>
+</svg>
